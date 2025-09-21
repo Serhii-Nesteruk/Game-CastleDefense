@@ -3,5 +3,5 @@
 
 namespace ExtendedColors
 {
-    inline constexpr sf::Color DarkBlue(3, 37, 126);
+    inline constexpr sf::Color DarkBlue(3, 37, 76);
 }

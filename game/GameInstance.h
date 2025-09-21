@@ -3,6 +3,8 @@
 #include <SFML/Graphics.hpp>
 #include <stdexcept>
 
+#include "ecs/EntityManager.h"
+
 class GameInstance
 {
 public:
@@ -25,4 +27,6 @@ private:
     std::unique_ptr<sf::RenderWindow> _window;
     static bool _initialized;
     static float _deltaTime;
+
+    static Entity _player; // temporary here
 };

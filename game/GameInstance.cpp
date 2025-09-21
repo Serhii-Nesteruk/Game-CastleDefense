@@ -2,10 +2,16 @@
 #include <iostream>
 
 #include "Theme.h"
+#include "components/Renderable.h"
+#include "components/Transform.h"
+#include "components/Velocity.h"
+#include "systems/MovementSystem.h"
+#include "systems/RenderSystem.h"
 
 std::unique_ptr<GameInstance> GameInstance::_instance = nullptr;
 bool GameInstance::_initialized = false;
 float GameInstance::_deltaTime = 0.0f;
+Entity GameInstance::_player = -1; // temporary here
 
 GameInstance::GameInstance()
     : _window(nullptr)
@@ -41,6 +47,17 @@ void GameInstance::initialize()
             );
         _instance->_window->setFramerateLimit(60);
 
+        // player init
+        _player = EntityManager::createEntity();
+
+        auto sprite = std::make_shared<sf::CircleShape>(15);
+        sprite->setFillColor(sf::Color::White);
+        sprite->setPosition({100, 100});
+
+        Renderable renderable = Renderable::create(sprite);
+        EntityManager::addComponent<Renderable>(_player, renderable);
+        EntityManager::addComponent<Velocity>(_player, sf::Vector2f(100.0f, -50.0f));
+
         _initialized = true;
         std::cout << "Game Instance initialized" << std::endl;
     }
@@ -62,7 +79,12 @@ void GameInstance::run()
 
         _instance->_deltaTime = clock.restart().asSeconds();
 
+        MovementSystem::update(_instance->_deltaTime);
+
         _instance->_window->clear(Theme::BackgroundColor);
+
+        RenderSystem::render(*_instance->_window);
+
         _instance->_window->display();
     }
 }

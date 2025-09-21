@@ -1,5 +1,15 @@
 add_library(game_lib
         GameInstance.cpp
+        ecs/EntityManager.cpp
+        ecs/EntityManager.h
+        components/Transform.h
+        components/Velocity.h
+        components/Drawable.h
+        systems/MovementSystem.cpp
+        systems/MovementSystem.h
+        systems/RenderSystem.cpp
+        systems/RenderSystem.h
+        components/Renderable.h
 )
 
 add_subdirectory(theme)
